@@ -4,25 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Simulateur interactif – Mathématiques</title>
+<script>(function(){var t="light";try{if(localStorage.getItem("maths-home-theme")==="dark")t="dark"}catch(e){}document.documentElement.setAttribute("data-theme",t)})()</script>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#fff;--tp:#1f1e1d;--ts:#5f5e5a;--bn:#f1efe8;--bs:#b4b2a9;--ba:#E6F1FB;--ta:#185FA5;--pg:#faf9f5}
-@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1a1a19;--tp:#ece9e0;--ts:#b4b2a9;--bn:#2c2c2a;--bs:#5f5e5a;--ba:#042C53;--ta:#B5D4F4;--pg:#141413}}
+html{color-scheme:light}:root{--bg:#fff;--tp:#1f1e1d;--ts:#5f5e5a;--bn:#f1efe8;--bs:#b4b2a9;--ba:#E6F1FB;--ta:#185FA5;--pg:#faf9f5}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#1a1a19;--tp:#ece9e0;--ts:#b4b2a9;--bn:#2c2c2a;--bs:#5f5e5a;--ba:#042C53;--ta:#B5D4F4;--pg:#141413}
 html,body{margin:0;height:100%}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--tp)}
 #home{min-height:100%;display:flex;flex-direction:column}
 .top{border-bottom:1px solid color-mix(in srgb,var(--bs) 45%,transparent);background:var(--bg)}
 .top .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px}
+.tbtn{margin-left:auto;font:inherit;font-size:14px;font-weight:600;color:var(--tp);background:var(--bg);border:.5px solid var(--bs);border-radius:999px;padding:8px 16px;cursor:pointer;white-space:nowrap}.tbtn:hover,.tbtn:focus-visible{background:var(--bn);outline:none}
 .logo{width:48px;height:48px;border-radius:14px;background:var(--ba);display:grid;place-items:center;color:var(--ta)}
 .top b{display:block;font-size:20px;line-height:1.2}.top small{color:var(--ts);font-size:14.5px}
 main{width:100%;max-width:1180px;margin:0 auto;padding:16px 20px 28px;flex:1}
 .hero{position:relative;overflow:hidden;border-radius:20px;padding:22px 30px 18px;background:linear-gradient(135deg,var(--ba) 0%,var(--bn) 60%,color-mix(in srgb,var(--ba) 40%,var(--bn)) 100%);border:.5px solid var(--bs);box-shadow:0 14px 34px -22px rgba(24,95,165,.55)}
 .hero::before{content:"";position:absolute;right:-60px;top:-70px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(55,138,221,.28),transparent 68%)}
 .hero::after{content:"∑";position:absolute;right:30px;bottom:4px;font-size:110px;line-height:1;opacity:.1;color:var(--ta);font-weight:700}
-.hero h1{margin:0 0 6px;font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:650;letter-spacing:-.2px}
-.hero p{margin:6px 0;color:var(--ts);font-size:clamp(14px,1.2vw,16px);line-height:1.5;max-width:none}
+.hero h1{margin:0 0 16px;font-size:clamp(24px,3vw,32px);line-height:1.2;font-weight:650;letter-spacing:-.2px}
+.hero p{margin:6px 0;color:var(--ts);font-size:clamp(14px,1.2vw,16px);line-height:1.7;max-width:none}
 .hero h1,.hero p{padding-left:34px;padding-right:34px}
-.hero p b{color:var(--ta)}
+.hero p b{color:var(--ta)}.nw{white-space:nowrap}
 .hs{display:flex;gap:44px;margin-top:12px;flex-wrap:wrap;justify-content:center;text-align:center}
 .hs b{display:block;font-size:28px;color:var(--ta);font-variant-numeric:tabular-nums;line-height:1.2}
 .hs span{font-size:13px;text-transform:uppercase;letter-spacing:.7px;color:var(--ts)}
@@ -47,13 +49,13 @@ body.run #frame{display:block}
 </head>
 <body>
 <div id="home">
- <header class="top"><div class="in"><div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="1.9" fill="currentColor"/><circle cx="12" cy="18" r="1.9" fill="currentColor"/></svg></div><div><b>Mathématiques</b><small>Collège pionnier · Réalisé par Pr Abdeslam RAMI</small></div></div></header>
+ <header class="top"><div class="in"><div class="logo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="6" r="1.9" fill="currentColor"/><circle cx="12" cy="18" r="1.9" fill="currentColor"/></svg></div><div><b>Mathématiques</b><small>Collège pionnier · Réalisé par Pr Abdeslam RAMI</small></div><button id="theme" type="button" class="tbtn" aria-label="Basculer mode clair / sombre"></button></div></header>
  <main>
   <section class="hero">
    <h1>Simulateur interactif de mathématiques</h1>
-   <p><b>Simulateur interactif pour animer les séances de mathématiques</b>, basé sur le programme officiel des collèges pionniers (les deux manuels : Livret Maths TARL et Je réussis pas à pas en mathématiques).</p>
+   <p><b>Simulateur interactif pour animer les séances de mathématiques</b>, basé sur le programme officiel des collèges pionniers (le livret <span class="nw">« Prêt à réussir ! »</span> et le manuel « Je réussis en pas à pas en Mathématiques »).</p>
    <div class="hs"><div><b>43</b><span>Chapitres</span></div><div><b>284</b><span>Activités</span></div><div><b>480</b><span>Exercices et défis</span></div><div><b>317</b><span>Questions de quiz</span></div></div>
-   <div class="books"><span>📘 Livret Maths TARL</span><span>📗 Je réussis pas à pas en mathématiques</span></div>
+   <div class="books"><span>📘 Livret « Prêt à réussir ! »</span><span>📗 Manuel « Je réussis en pas à pas en Mathématiques »</span></div>
    <p class="by">Collège pionnier · Réalisé par Pr Abdeslam RAMI.</p>
   </section>
   <h2>Choisir le niveau</h2><p class="sub">Un simulateur par année du collège.</p>
@@ -75,8 +77,14 @@ function b64(id){var s=atob(JSON.parse(document.getElementById(id).textContent))
 function open(l){if(!NAMES[l])return;close(true);
  var f=document.getElementById('frame');f.srcdoc=new TextDecoder('utf-8').decode(b64('d'+l));
  document.body.className='run';cur=l;document.title='Simulateur interactif – '+NAMES[l]}
+var KEYS={'1AC':'m1ac-theme','2AC':'m2ac-theme','3AC':'m3ac-theme'},de=document.documentElement;
+function themeUi(){var d=de.getAttribute('data-theme')==='dark',b=document.getElementById('theme');b.textContent=d?'☀ Mode clair':'☾ Mode sombre'}
+function setTheme(t,sync){de.setAttribute('data-theme',t);try{localStorage.setItem('maths-home-theme',t)}catch(x){}
+ if(sync)for(var k in KEYS){try{localStorage.setItem(KEYS[k],t)}catch(x){}}themeUi()}
+document.getElementById('theme').addEventListener('click',function(){setTheme(de.getAttribute('data-theme')==='dark'?'light':'dark',true)});
+themeUi();
 function close(keep){var f=document.getElementById('frame');f.removeAttribute('srcdoc');f.src='about:blank';
- document.body.className='';cur=null;if(!keep)document.title='Simulateur interactif – Mathématiques'}
+ if(!keep&&cur){try{var v=localStorage.getItem(KEYS[cur]);if(v==='dark'||v==='light')setTheme(v,true)}catch(x){}}document.body.className='';cur=null;if(!keep)document.title='Simulateur interactif – Mathématiques'}
 function route(){var l=(location.hash||'').replace('#','').toUpperCase();if(NAMES[l]){if(cur!==l)open(l)}else if(cur)close()}
 document.querySelectorAll('.lvl').forEach(function(b){b.addEventListener('click',function(){var l=b.getAttribute('data-l');open(l);try{history.replaceState(null,'',location.href.split('#')[0]+'#'+l)}catch(x){try{location.hash=l}catch(y){}}})});
 window.addEventListener('message',function(e){if(e.data==='mathsHome')home()});
